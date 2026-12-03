@@ -1,5 +1,6 @@
 ---
 title: 'Lire l''écran : OCR et LLM auto-hébergés pour enrichir les transcriptions télé'
+seoTitle: 'OCR et LLM auto-hébergés pour enrichir des transcriptions télé'
 date: '2026-07-26'
 lang: fr
 translation: ocr-llm-enrichment-broadcast-transcripts-EN

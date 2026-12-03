@@ -9,39 +9,47 @@
     content="Articles about Go, Python, software engineering and plain-text productivity, by Benoît Hervier, lead developer and software architect.">
   <link rel="canonical" href="https://rvier.fr/posts/">
   <meta property="og:type" content="website">
+  <meta property="og:site_name" content="rvier.fr">
+  <meta property="og:locale" content="en_US">
   <meta property="og:url" content="https://rvier.fr/posts/">
   <meta property="og:title" content="Blog, Benoît HERVIER">
   <meta property="og:description"
     content="Articles about Go, Python, software engineering and plain-text productivity.">
-{{template "icons"}}  <link rel="stylesheet" href="../{{asset "tailwind.css"}}">
-  <link rel="stylesheet" href="../{{asset "blog.css"}}">
-</head>
+  <meta property="og:image" content="https://rvier.fr/images/og-rvier.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Benoît Hervier, Lead Developer &amp; Software Architect: the rvier.fr viking and forge logo">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Blog, Benoît HERVIER">
+  <meta name="twitter:description" content="Articles about Go, Python, software engineering and plain-text productivity.">
+  <meta name="twitter:image" content="https://rvier.fr/images/og-rvier.png">
+  <script type="application/ld+json">
+  {{.JSONLD}}
+  </script>
+{{template "icons"}}{{template "assets"}}</head>
 
-<body class="font-sans">
+<body>
+{{template "nav" "blog"}}
+  <main class="wrap narrow">
+    <header class="page-head">
+      <h1>Blog</h1>
+      <p>Articles about Go, Python, software engineering and plain-text productivity.</p>
+    </header>
 
-  <header class="max-w-3xl mx-auto px-6 pt-8 flex justify-between items-center">
-    <a href="../" class="font-bold text-[var(--accent)] hover:underline">Benoît HERVIER</a>
-    <nav class="space-x-6">
-      <a href="./" class="text-[var(--accent)] hover:underline">Blog</a>
-      <a href="../#portfolio" class="text-[var(--accent)] hover:underline">Portfolio</a>
-      <a href="../services" hreflang="fr" class="text-[var(--accent)] hover:underline">Services</a>
-    </nav>
-  </header>
-
-  <main class="max-w-3xl mx-auto px-6 py-10">
-    <h1 class="text-3xl md:text-4xl font-bold mb-10">Blog</h1>
-
-    <div class="space-y-8">
+    <ol class="posts" reversed>
 {{range .Posts}}
-      <article class="bg-[var(--bg-light)] p-6 rounded-lg shadow-lg">
-        <p class="text-sm opacity-70 mb-1"><time datetime="{{.Date}}">{{.DisplayDate}}</time> · {{.LangTag}}{{with .Translation}} · <a href="{{.Slug}}"
-            hreflang="{{.Lang}}" lang="{{.Lang}}" class="text-[var(--accent)] hover:underline">{{.InLang}}</a>{{end}}</p>
-        <h2 class="text-2xl font-semibold mb-2"><a href="{{.Slug}}"
-            class="text-[var(--accent)] hover:underline">{{.Title}}</a></h2>
-        <p>{{.Summary}}</p>
-      </article>
+      <li>
+        <div class="meta"><time datetime="{{.Date}}">{{.DisplayDate}}</time><span class="lang">{{.LangTag}}</span></div>
+        <div>
+          <h2><a href="{{.Slug}}">{{.Title}}</a></h2>
+          <p>{{.Summary}}</p>
+          {{- with .Translation}}
+          <a class="tr" href="{{.Slug}}" hreflang="{{.Lang}}" lang="{{.Lang}}">{{.InLang}} →</a>
+          {{- end}}
+        </div>
+      </li>
 {{end}}
-    </div>
+    </ol>
   </main>
 
 {{template "connect"}}

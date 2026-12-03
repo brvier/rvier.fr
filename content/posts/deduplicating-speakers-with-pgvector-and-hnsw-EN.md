@@ -1,5 +1,6 @@
 ---
 title: 'Vector search in PostgreSQL: deduplicating thousands of speakers with pgvector and HNSW'
+seoTitle: 'Deduplicating speakers with pgvector and HNSW in PostgreSQL'
 date: '2026-07-10'
 updated: '2026-10-09'
 lang: en

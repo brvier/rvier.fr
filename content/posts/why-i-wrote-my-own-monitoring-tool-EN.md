@@ -1,5 +1,6 @@
 ---
 title: 'One Go binary, one YAML file, one SQLite database: why I wrote my own monitoring tool'
+seoTitle: 'Why I wrote my own monitoring tool in Go'
 date: '2026-07-09'
 lang: en
 featured: true

@@ -1,5 +1,6 @@
 ---
 title: 'Running Whisper 24/7: transcribing French TV and radio on a fleet of GPUs'
+seoTitle: 'Running Whisper 24/7 on French TV and radio, on a GPU fleet'
 date: '2026-07-24'
 updated: '2026-10-09'
 lang: en

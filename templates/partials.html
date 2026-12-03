@@ -1,23 +1,58 @@
-{{define "connect"}}  <!-- Contact Section -->
-  <section class="bg-[var(--bg-light)] py-16 px-6">
-    <div class="max-w-4xl mx-auto text-center">
-      <h2 class="text-3xl font-bold mb-6">Let's Connect</h2>
-      <p class="text-lg mb-6">Have a project in mind? I'd love to hear from you!</p>
-      <a href="mailto:b@rvier.fr"
-        class="bg-[var(--accent)] hover:bg-[var(--accent-alt)] text-[var(--bg-dark)] font-semibold py-2 px-4 rounded-full transition">Email
-        Me</a>
-      <div class="mt-6 space-x-6">
-        <a href="https://github.com/brvier" rel="me" class="text-[var(--accent)] hover:underline">GitHub</a>
-        <a href="https://www.malt.fr/profile/benoithervier" rel="me" class="text-[var(--accent)] hover:underline">Malt</a>
-        <a href="https://www.linkedin.com/in/benoithervier/" rel="me"
-          class="text-[var(--accent)] hover:underline">LinkedIn</a>
+{{define "assets"}}  <meta name="theme-color" content="#282828">
+  <link rel="alternate" type="application/atom+xml" title="Blog, Benoît HERVIER" href="https://rvier.fr/posts/feed.xml">
+  <link rel="preload" href="/fonts/Inter-Regular.woff" as="font" type="font/woff" crossorigin>
+  <link rel="preload" href="/fonts/rvier-runes.woff" as="font" type="font/woff" crossorigin>
+  <link rel="stylesheet" href="/{{asset "site.css"}}">
+  <script>document.documentElement.classList.add('js')</script>
+  <script src="/{{asset "site.js"}}" defer></script>
+{{end}}{{define "nav"}}  <header class="top">
+    <div class="wrap">
+      <a class="brand" href="/">rvier<span class="rune" aria-hidden="true">᛫</span><span class="sr">.</span>fr</a>
+      <nav aria-label="Main">
+        <ul class="nav">
+          <li><a href="/#portfolio"><i class="rune" aria-hidden="true">ᛈ</i><span class="lbl dec">Portfolio</span></a></li>
+          <li><a href="/posts/"{{if eq . "blog"}} aria-current="page"{{end}}><i class="rune" aria-hidden="true">ᛒ</i><span class="lbl dec">Blog</span></a></li>
+          <li><a href="/services" hreflang="fr"{{if eq . "services"}} aria-current="page"{{end}}><i class="rune" aria-hidden="true">ᛊ</i><span class="lbl dec">Services</span></a></li>
+          <li><a class="hot" href="#contact"><i class="rune" aria-hidden="true">ᚲ</i><span class="lbl dec">Contact</span></a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+{{end}}{{define "connect"}}  <section class="connect" id="contact">
+    <div class="wrap">
+      <div>
+        <h2>Let's Connect</h2>
+        <p>Have a project in mind? I'd love to hear from you!</p>
+      </div>
+      <div>
+        <a class="mail" href="mailto:b@rvier.fr">b@rvier.fr</a>
+        <ul class="socials">
+          <li><a href="https://github.com/brvier" rel="me">GitHub</a></li>
+          <li><a href="https://www.malt.fr/profile/benoithervier" rel="me">Malt</a></li>
+          <li><a href="https://www.linkedin.com/in/benoithervier/" rel="me">LinkedIn</a></li>
+        </ul>
       </div>
     </div>
   </section>
-{{end}}{{define "footer"}}  <footer class="text-center py-6 text-sm">
-    &copy; 2026 Benoît HERVIER - Siret : 520 039 132 00037
+{{end}}{{define "footer"}}  <footer class="foot">
+    <div class="wrap">
+      <span>&copy; 2026 Benoît HERVIER - Siret : 520 039 132 00037</span>
+      <span class="rune" aria-hidden="true">ᚠᛟᚱᚷᛖ᛫ᚲᛟᛞᛖ᛫ᛁᚾᚾᛟᚹᚨᛏᛖ</span>
+    </div>
   </footer>
-{{end}}
+{{end}}{{define "stone"}}<button type="button" class="stone" aria-pressed="false" aria-label="{{if eq . "fr"}}Afficher la photo derrière le logo{{else}}Show the photo behind the logo{{end}}">
+        <span class="glow" aria-hidden="true"></span>
+        <svg class="ring" viewBox="0 0 600 600" aria-hidden="true">
+          <defs><path id="rp1" d="M300 300m-276 0a276 276 0 1 1 552 0a276 276 0 1 1-552 0"/><path id="rp2" d="M300 300m-248 0a248 248 0 1 1 496 0a248 248 0 1 1-496 0"/></defs>
+          <circle cx="300" cy="300" r="296" fill="none" stroke="#504945" stroke-width="1.5"/>
+          <circle cx="300" cy="300" r="262" fill="none" stroke="#504945" stroke-width="1.5"/>
+          <g><text font-size="22" fill="#7c6f64"><textPath href="#rp1" textLength="1720" lengthAdjust="spacing">ᚠᛟᚱᚷᛖ᛫ᚲᛟᛞᛖ᛫ᛁᚾᚾᛟᚹᚨᛏᛖ᛫ᛒᛖᚾᛟᛁᛏ᛫ᚺᛖᚱᚹᛁᛖᚱ᛫ᚱᚹᛁᛖᚱ᛫ᚠᚱ᛫ᚠᛟᚱᚷᛖ᛫ᚲᛟᛞᛖ᛫ᛁᚾᚾᛟᚹᚨᛏᛖ᛫ᚷᛟ᛫ᛈᛃᚦᛟᚾ᛫ᚲ᛫</textPath></text></g>
+          <g><text font-size="15" fill="#504945"><textPath href="#rp2" textLength="1540" lengthAdjust="spacing">᛫ᛚᛁᚾᚢᛉ᛫ᛖᛗᛒᛖᛞᛞᛖᛞ᛫ᛗᛖᛞᛁᚨ᛫ᚱᛖᚨᛚ᛫ᛏᛁᛗᛖ᛫ᚨᛁ᛫ᚷᛃᚨᛚᛚᚨᚱ᛫ᛈᛚᚨᚾᛖᛏᛉᛏ᛫ᚲᚱᛃᛈᛏᚨᛚᛟᚷᛊ᛫ᛟᚺᚨᛃᛟᛞᛟᛃᛟ</textPath></text></g>
+        </svg>
+        <img class="face logo" src="/images/NewLogo-anim.svg" alt="rvier.fr logo: a viking, circuit traces and a forge" width="488" height="491">
+        <img class="face photo" data-src="/images/me.png" alt="Benoît Hervier" decoding="async">
+        <canvas aria-hidden="true"></canvas>
+      </button>{{end}}
 {{define "icons"}}  <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 {{end}}

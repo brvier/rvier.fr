@@ -1,5 +1,6 @@
 ---
 title: 'Android se referme : 12 testeurs nécessaires, et une vérification des devs'
+seoTitle: 'Android se referme : 12 testeurs et vérification des devs'
 date: '2026-09-17'
 lang: fr
 description: 'En rouvrant mon compte Google Play, j''ai découvert les nouvelles règles : 12 testeurs pendant 14 jours avant de publier, une vérification d''identité arbitraire, un sideloading bridé et un argument de sécurité qui vérifie l''auteur plutôt que le code. Mises bout à bout, ces mesures referment Android.'

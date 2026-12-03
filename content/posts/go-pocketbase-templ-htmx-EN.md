@@ -1,5 +1,6 @@
 ---
 title: 'Go + PocketBase + Templ + HTMX: a real SaaS without a JavaScript framework'
+seoTitle: 'Go, PocketBase, Templ and HTMX: a SaaS without a JS framework'
 date: '2026-06-27'
 lang: en
 featured: true

@@ -4,16 +4,25 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Développeur Go et Python freelance, architecte logiciel | Benoît HERVIER</title>
+  <title>Développeur Go et Python freelance, architecte logiciel</title>
   <meta name="description"
-    content="Architecte logiciel et développeur Go et Python freelance, plus de 20 ans d'expérience : backend, IA appliquée, broadcast, embarqué médical. Missions à distance.">
+    content="Architecte logiciel et développeur Go et Python freelance, plus de 20 ans d'expérience : backend, IA appliquée, broadcast, embarqué médical. Missions à distance">
   <link rel="canonical" href="https://rvier.fr/services">
   <meta property="og:type" content="website">
+  <meta property="og:site_name" content="rvier.fr">
+  <meta property="og:locale" content="fr_FR">
   <meta property="og:url" content="https://rvier.fr/services">
   <meta property="og:title" content="Développeur Go et Python freelance, architecte logiciel">
   <meta property="og:description"
     content="Architecture, backend Go et Python, IA appliquée, broadcast, embarqué médical. Missions à distance, à temps partiel.">
-  <meta property="og:image" content="https://rvier.fr/images/me.png">
+  <meta property="og:image" content="https://rvier.fr/images/og-rvier.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Benoît Hervier, développeur Go et Python freelance, architecte logiciel">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Développeur Go et Python freelance, architecte logiciel">
+  <meta name="twitter:description" content="Architecture, backend Go et Python, IA appliquée, broadcast, embarqué médical. Missions à distance, à temps partiel.">
+  <meta name="twitter:image" content="https://rvier.fr/images/og-rvier.png">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -21,27 +30,18 @@
     "url": "https://rvier.fr/services",
     "name": "Développeur Go et Python freelance, architecte logiciel",
     "inLanguage": "fr",
+    "isPartOf": { "@id": "https://rvier.fr/#website" },
     "about": { "@id": "https://rvier.fr/#services" },
     "author": { "@id": "https://rvier.fr/#person" }
   }
   </script>
-{{template "icons"}}  <link rel="stylesheet" href="{{asset "tailwind.css"}}">
-  <link rel="stylesheet" href="{{asset "blog.css"}}">
-</head>
+{{template "icons"}}{{template "assets"}}</head>
 
-<body class="font-sans">
-
-  <header class="max-w-3xl mx-auto px-6 pt-8 flex justify-between items-center">
-    <a href="./" class="font-bold text-[var(--accent)] hover:underline">Benoît HERVIER</a>
-    <nav class="space-x-6">
-      <a href="posts/" class="text-[var(--accent)] hover:underline">Blog</a>
-      <a href="./#portfolio" class="text-[var(--accent)] hover:underline">Portfolio</a>
-    </nav>
-  </header>
-
-  <main class="max-w-3xl mx-auto px-6 py-10">
-    <article>
-      <h1 class="text-3xl md:text-4xl font-bold mb-8">Développeur Go et Python freelance, architecte logiciel</h1>
+<body>
+{{template "nav" "services"}}
+  <main class="wrap narrow">
+    <article class="prose">
+      <h1>Développeur Go et Python freelance, architecte logiciel</h1>
 
       <p>Je suis Benoît Hervier, lead developer et architecte logiciel indépendant, avec plus de 20 ans
         d'expérience. Je conçois et je construis des systèmes qui tournent sans surveillance, du firmware de
@@ -130,7 +130,7 @@
         Services) et l'immobilier (Century 21, avec Naxos). Le détail des projets est dans le
         <a href="./#portfolio">portfolio</a>.</p>
 
-      <h2>Me contacter</h2>
+      <h2 id="contact">Me contacter</h2>
       <p>Le plus simple est de m'écrire à <a href="mailto:b@rvier.fr">b@rvier.fr</a> en décrivant le projet,
         le contexte et le calendrier. Vous pouvez aussi passer par mon
         <a href="https://www.malt.fr/profile/benoithervier">profil Malt</a> ou

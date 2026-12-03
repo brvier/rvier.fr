@@ -19,6 +19,12 @@ templates/
   partials.html        shared "Let's Connect", footer and icon blocks
 static/                copied verbatim into public/ (images, css, icons,
                        robots.txt, _headers for Cloudflare Pages caching)
+  site.css             the whole theme (Gruvbox Dark, "Runes"), every page
+  site.js              rune decoding (name, taglines, nav) and forge embers;
+                       every text is in the HTML, the script only animates it
+  fonts/               self-hosted fonts: Inter (Latin subset, OFL) and
+                       rvier-runes.woff, an Elder Futhark face for the site
+  images/NewLogo-anim.svg  the logo with the flame split out and flickering
 generator/             the generator (go run ./generator)
 public/                GENERATED website, ready to deploy, gitignored,
                        recreated from scratch by every build
@@ -48,13 +54,17 @@ Create `content/posts/my-new-post-EN.md`:
 title: My new post
 date: 2026-07-12
 lang: en                # en | fr, controls date formatting and <html lang>
-description: Used for <meta description>, JSON-LD, and the index card.
+description: Used for JSON-LD, the feed and the index card; also the <meta
+  description> when it fits in 160 characters (else ogDescription, then summary).
 # optional:
+seoTitle: Short title   # <title> for search results, when title is over ~60 chars
 updated: 2026-07-15     # shows ", updated ..." and sets dateModified
 summary: Shorter text for the blog index card (defaults to description).
 ogDescription: Shorter text for og:description (defaults to description).
 image: https://rvier.fr/images/something.png   # og:image + JSON-LD image
-keywords: Go, Golang, something                # JSON-LD keywords
+                        # (default: images/og-rvier.png, 1200x630)
+keywords: Go, Golang, something                # JSON-LD keywords, article:tag,
+                        # feed categories and the "Read next" links
 featured: true          # listed under "Blog" in llms.txt (others go under "Optional")
 translation: my-new-post-FR   # slug of the same post in the other language:
                               # hreflang links and a visible "read in" link,
@@ -92,6 +102,12 @@ One-paragraph description shown on the card and in llms.txt.
 ```
 
 ## Notes
+
+- `static/fonts/rvier-runes.woff` and `static/images/NewLogo-anim.svg` are
+  built by `generator/make_runes_font.py` (needs fontTools) and
+  `generator/make_logo_anim.py`, run from the repository root. Rerun the
+  second one after editing `NewLogo.svg`, and check the flame: the script
+  finds it by its position in the outline (subpath 34, cut at fixed points).
 
 - `generator/convert_posts.py` and `generator/convert_projects.py` were the
   one-time scripts that extracted the original hand-written HTML into

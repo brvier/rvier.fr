@@ -1,5 +1,6 @@
 ---
 title: 'Enregistrer la télé et la radio 24 h/24 : l''architecture d''une plateforme de captation'
+seoTitle: 'Architecture d''une plateforme de captation télé et radio 24/7'
 date: '2026-08-14'
 lang: fr
 translation: recording-broadcast-24-7-capture-platform-architecture-EN

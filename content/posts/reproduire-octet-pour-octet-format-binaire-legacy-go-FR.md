@@ -1,5 +1,6 @@
 ---
 title: 'Octet pour octet : reproduire en Go un vieux format binaire non documenté'
+seoTitle: 'Reproduire en Go un vieux format binaire non documenté'
 date: '2026-06-05'
 lang: fr
 translation: byte-for-byte-reproducing-a-legacy-binary-format-EN

@@ -1,5 +1,6 @@
 ---
 title: 'Reading the screen: OCR and self-hosted LLMs to enrich broadcast transcripts'
+seoTitle: 'OCR and self-hosted LLMs to enrich broadcast transcripts'
 date: '2026-07-26'
 updated: '2026-10-09'
 lang: en

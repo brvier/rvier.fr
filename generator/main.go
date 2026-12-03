@@ -1,7 +1,8 @@
 // Command generator builds the rvier.fr website into public/:
 //
 //	static/*              -> public/* (copied verbatim: images, css, icons, robots.txt, _headers)
-//	content/posts/*.md    -> public/posts/<slug>.html, public/posts/<slug>.md, public/posts/index.html, public/sitemap.xml
+//	content/posts/*.md    -> public/posts/<slug>.html, public/posts/<slug>.md, public/posts/index.html,
+//	                         public/posts/feed.xml (Atom), public/sitemap.xml
 //	content/projects/*.md -> public/index.html (portfolio sections of templates/home.html)
 //	posts + projects      -> public/llms.txt (templates/llms.txt)
 //	posts                 -> public/_redirects (templates/_redirects)
@@ -19,7 +20,6 @@ import (
 	"bytes"
 	"crypto/sha256"
 	"encoding/hex"
-	"encoding/json"
 	"flag"
 	"fmt"
 	"html/template"
@@ -49,6 +49,7 @@ var markdown = goldmark.New(
 
 type Post struct {
 	Title         string `yaml:"title"`
+	SEOTitle      string `yaml:"seoTitle"` // optional shorter <title> for search results
 	Date          string `yaml:"date"`
 	Updated       string `yaml:"updated"`
 	Lang          string `yaml:"lang"`
@@ -66,6 +67,7 @@ type Post struct {
 	Body        template.HTML `yaml:"-"`
 	Source      string        `yaml:"-"` // markdown body, for the .md version
 	Translation *Post         `yaml:"-"`
+	Related     []*Post       `yaml:"-"` // "Read next" links, see linkRelated
 }
 
 func (p Post) URL() string            { return "https://rvier.fr/posts/" + p.Slug }
@@ -96,41 +98,6 @@ func (p Post) InLang() string {
 	return "in English"
 }
 
-func (p Post) JSONLD() (template.JS, error) {
-	type author struct {
-		Type string `json:"@type"`
-		Name string `json:"name"`
-		URL  string `json:"url"`
-	}
-	ld := struct {
-		Context       string `json:"@context"`
-		Type          string `json:"@type"`
-		Headline      string `json:"headline"`
-		DatePublished string `json:"datePublished"`
-		DateModified  string `json:"dateModified,omitempty"`
-		InLanguage    string `json:"inLanguage"`
-		Keywords      string `json:"keywords,omitempty"`
-		Image         string `json:"image,omitempty"`
-		Description   string `json:"description"`
-		MainEntity    string `json:"mainEntityOfPage"`
-		Author        author `json:"author"`
-	}{
-		Context:       "https://schema.org",
-		Type:          "BlogPosting",
-		Headline:      p.Title,
-		DatePublished: p.Date,
-		DateModified:  p.Updated,
-		InLanguage:    p.Lang,
-		Keywords:      p.Keywords,
-		Image:         p.Image,
-		Description:   p.Description,
-		MainEntity:    p.URL(),
-		Author:        author{Type: "Person", Name: "Benoît Hervier", URL: "https://rvier.fr/"},
-	}
-	b, err := json.MarshalIndent(ld, "  ", "  ")
-	return template.JS(b), err
-}
-
 type Project struct {
 	Title    string `yaml:"title"`
 	Section  string `yaml:"section"`
@@ -146,18 +113,16 @@ type Project struct {
 }
 
 type Section struct {
-	Key               string
-	Title             string
-	ExtraHeadingClass string
-	ExtraGridClass    string
-	Projects          []Project
+	Key      string
+	Title    string
+	Projects []Project
 }
 
 var sections = []Section{
-	{Key: "professional", Title: "Professional Portfolio", ExtraGridClass: "mb-16"},
-	{Key: "saas", Title: "SaaS Projects", ExtraGridClass: "mb-16"},
-	{Key: "opensource", Title: "Open Source Projects", ExtraGridClass: "mb-16"},
-	{Key: "unmaintained", Title: "Unmaintained Open Source Applications", ExtraHeadingClass: "mt-12"},
+	{Key: "professional", Title: "Professional Portfolio"},
+	{Key: "saas", Title: "SaaS Projects"},
+	{Key: "opensource", Title: "Open Source Projects"},
+	{Key: "unmaintained", Title: "Unmaintained Open Source Applications"},
 }
 
 // splitFrontMatter separates the YAML front matter from the markdown body.
@@ -250,7 +215,11 @@ func loadPosts() ([]Post, error) {
 		}
 		return posts[i].Slug < posts[j].Slug
 	})
-	return posts, linkTranslations(posts)
+	if err := linkTranslations(posts); err != nil {
+		return nil, err
+	}
+	linkRelated(posts)
+	return posts, nil
 }
 
 // linkTranslations pairs each post with its translation, both ways.
@@ -378,9 +347,19 @@ func copyStatic() error {
 
 // htmlFuncs serve the HTML templates.
 var htmlFuncs = template.FuncMap{
-	// asset turns "tailwind.css" into "tailwind.css?v=<content hash>", so
+	// asset turns "site.css" into "site.css?v=<content hash>", so
 	// static/_headers can cache it for a year and a change still shows up.
 	"asset": assetVersion,
+	// splitKeywords turns "Go, Python" into ["Go" "Python"], for article:tag.
+	"splitKeywords": func(s string) []string {
+		var out []string
+		for _, k := range strings.Split(s, ",") {
+			if k = strings.TrimSpace(k); k != "" {
+				out = append(out, k)
+			}
+		}
+		return out
+	},
 }
 
 var assetHashes = map[string]string{}
@@ -499,7 +478,11 @@ func main() {
 			listed = append(listed, p)
 		}
 	}
-	if err := renderToFile(indexTpl, filepath.Join(outDir, "posts", "index.html"), map[string]any{"Posts": listed}); err != nil {
+	blogLD, err := blogJSONLD(listed)
+	if err != nil {
+		log.Fatal(err)
+	}
+	if err := renderToFile(indexTpl, filepath.Join(outDir, "posts", "index.html"), map[string]any{"Posts": listed, "JSONLD": blogLD}); err != nil {
 		log.Fatal(err)
 	}
 	if err := renderToFile(homeTpl, filepath.Join(outDir, "index.html"), map[string]any{"Sections": secs}); err != nil {
@@ -515,6 +498,9 @@ func main() {
 		log.Fatal(err)
 	}
 	if err := writeSitemap(posts); err != nil {
+		log.Fatal(err)
+	}
+	if err := writeFeed(posts); err != nil {
 		log.Fatal(err)
 	}
 
@@ -535,7 +521,7 @@ func main() {
 		map[string]any{"Featured": featured, "Other": other, "Projects": projects}); err != nil {
 		log.Fatal(err)
 	}
-	log.Printf("generated %d posts, blog index, homepage (%d projects), services, 404, sitemap, llms.txt, _redirects",
+	log.Printf("generated %d posts, blog index, homepage (%d projects), services, 404, sitemap, feed, llms.txt, _redirects",
 		len(posts), func() (n int) {
 			for _, s := range secs {
 				n += len(s.Projects)

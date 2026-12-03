@@ -4,21 +4,34 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>{{.Title}}, Benoît HERVIER</title>
-  <meta name="description" content="{{.Description}}">
+  <title>{{.PageTitle}}</title>
+  <meta name="description" content="{{.MetaDescription}}">
   <link rel="canonical" href="{{.URL}}">
   <link rel="alternate" type="text/markdown" href="{{.Slug}}.md">
 {{- with .Translation}}
   <link rel="alternate" hreflang="{{$.Lang}}" href="{{$.URL}}">
   <link rel="alternate" hreflang="{{.Lang}}" href="{{.URL}}">
+  <link rel="alternate" hreflang="x-default" href="{{if eq $.Lang "en"}}{{$.URL}}{{else}}{{.URL}}{{end}}">
 {{- end}}
   <meta property="og:type" content="article">
+  <meta property="og:site_name" content="rvier.fr">
+  <meta property="og:locale" content="{{.Locale}}">
+{{- with .Translation}}
+  <meta property="og:locale:alternate" content="{{.Locale}}">
+{{- end}}
   <meta property="og:url" content="{{.URL}}">
   <meta property="og:title" content="{{.Title}}">
   <meta property="og:description" content="{{.OgDescription}}">
-{{- if .Image}}
-  <meta property="og:image" content="{{.Image}}">
+  <meta property="og:image" content="{{.OgImage}}">
+  <meta property="og:image:alt" content="{{.Title}}">
+  <meta property="article:author" content="https://rvier.fr/">
+{{- range splitKeywords .Keywords}}
+  <meta property="article:tag" content="{{.}}">
 {{- end}}
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="{{.Title}}">
+  <meta name="twitter:description" content="{{.OgDescription}}">
+  <meta name="twitter:image" content="{{.OgImage}}">
   <meta property="article:published_time" content="{{.Date}}">
 {{- if .Updated}}
   <meta property="article:modified_time" content="{{.Updated}}">
@@ -26,30 +39,29 @@
   <script type="application/ld+json">
   {{.JSONLD}}
   </script>
-{{template "icons"}}  <link rel="stylesheet" href="../{{asset "tailwind.css"}}">
-  <link rel="stylesheet" href="../{{asset "blog.css"}}">
-</head>
+{{template "icons"}}{{template "assets"}}</head>
 
-<body class="font-sans">
-
-  <header class="max-w-3xl mx-auto px-6 pt-8 flex justify-between items-center">
-    <a href="../" class="font-bold text-[var(--accent)] hover:underline">Benoît HERVIER</a>
-    <nav class="space-x-6">
-      <a href="./" class="text-[var(--accent)] hover:underline">Blog</a>
-      <a href="../#portfolio" class="text-[var(--accent)] hover:underline">Portfolio</a>
-      <a href="../services" hreflang="fr" class="text-[var(--accent)] hover:underline">Services</a>
-    </nav>
-  </header>
-
-  <main class="max-w-3xl mx-auto px-6 py-10">
-    <article>
-      <h1 class="text-3xl md:text-4xl font-bold mb-2">{{.Title}}</h1>
-      <p class="text-sm opacity-70 mb-8"><time datetime="{{.Date}}">{{.DisplayDate}}</time>{{if .Updated}}, updated
+<body>
+{{template "nav" "post"}}
+  <main class="wrap narrow">
+    <article class="prose">
+      <h1>{{.Title}}</h1>
+      <p class="meta"><time datetime="{{.Date}}">{{.DisplayDate}}</time>{{if .Updated}}, updated
         <time datetime="{{.Updated}}">{{.DisplayUpdated}}</time>{{end}}{{with .Translation}} · <a href="{{.Slug}}"
-          hreflang="{{.Lang}}" lang="{{.Lang}}" class="text-[var(--accent)] hover:underline">{{.ReadIn}}</a>{{end}}</p>
+          hreflang="{{.Lang}}" lang="{{.Lang}}">{{.ReadIn}}</a>{{end}} · <a href="./">{{if eq .Lang "fr"}}Tous les billets{{else}}All posts{{end}}</a></p>
 
 {{.Body}}
     </article>
+{{- with .Related}}
+    <nav class="next" aria-labelledby="next-h">
+      <h2 id="next-h">{{$.ReadNext}}</h2>
+      <ul>
+        {{- range .}}
+        <li><a href="{{.Slug}}">{{.Title}}</a><time datetime="{{.Date}}">{{.DisplayDate}}</time></li>
+        {{- end}}
+      </ul>
+    </nav>
+{{- end}}
   </main>
 
 {{template "connect"}}

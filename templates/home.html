@@ -4,25 +4,41 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Benoît HERVIER: Lead Developer & Software Architect | Go, Python, C/C++, Embedded Linux</title>
+  <title>Benoît Hervier, Lead Developer &amp; Software Architect (Go, Python)</title>
   <meta name="description"
-    content="Lead developer and software architect specializing in Go, Python and C/C++ on Linux. From embedded medical devices (CE Class IIa) to large-scale media capture and applied AI in production: speech-to-text, OCR, self-hosted LLMs.">
+    content="Lead developer and software architect, Go, Python and C/C++ on Linux: CE Class IIa medical devices, 24/7 media capture and AI in production.">
   <link rel="canonical" href="https://rvier.fr/">
-  <meta property="og:type" content="website">
+  <meta property="og:type" content="profile">
+  <meta property="og:site_name" content="rvier.fr">
+  <meta property="og:locale" content="en_US">
+  <meta property="profile:first_name" content="Benoît">
+  <meta property="profile:last_name" content="Hervier">
   <meta property="og:url" content="https://rvier.fr/">
   <meta property="og:title" content="Benoît HERVIER: Lead Developer & Software Architect">
   <meta property="og:description"
     content="Lead developer and software architect specializing in Go, Python and C/C++ on Linux. Embedded medical devices, media platforms, real-time systems, applied AI in production.">
-  <meta property="og:image" content="https://rvier.fr/images/me.png">
-  <meta name="twitter:card" content="summary">
+  <meta property="og:image" content="https://rvier.fr/images/og-rvier.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Benoît Hervier, Lead Developer &amp; Software Architect: the rvier.fr viking and forge logo">
+  <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Benoît HERVIER: Lead Developer & Software Architect">
   <meta name="twitter:description"
     content="Lead developer and software architect specializing in Go, Python and C/C++ on Linux.">
-  <meta name="twitter:image" content="https://rvier.fr/images/me.png">
+  <meta name="twitter:image" content="https://rvier.fr/images/og-rvier.png">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
     "@graph": [
+      {
+        "@type": "WebSite",
+        "@id": "https://rvier.fr/#website",
+        "url": "https://rvier.fr/",
+        "name": "rvier.fr",
+        "alternateName": "Benoît Hervier",
+        "inLanguage": ["en", "fr"],
+        "publisher": { "@id": "https://rvier.fr/#person" }
+      },
       {
         "@type": "Person",
         "@id": "https://rvier.fr/#person",
@@ -91,129 +107,79 @@
     ]
   }
   </script>
-{{template "icons"}}  <link rel="stylesheet" href="{{asset "tailwind.css"}}">
-  <style>
-    /* Custom Gruvbox Dark Theme */
-    :root {
-      --bg-dark: #282828;
-      --bg-light: #3c3836;
-      --fg-light: #ebdbb2;
-      --accent: #fabd2f;
-      --accent-alt: #fe8019;
-    }
+{{template "icons"}}{{template "assets"}}</head>
 
-    body {
-      background-color: var(--bg-dark);
-      color: var(--fg-light);
-    }
-  </style>
-</head>
-
-<body class="font-sans">
-
+<body>
+{{template "nav" "home"}}
   <main>
 
-  <!-- Hero Section -->
-  <section class="flex flex-col items-center justify-center min-h-screen text-center p-6">
-    <img id="profile-img" src="./images/NewLogo.svg" alt="Logo"
-      class="w-32 h-32 md:w-64 md:h-64 mb-6 cursor-pointer rounded-full object-cover shadow-lg">
-    <h1 class="text-4xl md:text-6xl font-bold mb-4">Hello, I'm Benoît HERVIER</h1>
-    <p class="text-xl md:text-2xl mb-2">Lead Developer &amp; Software Architect</p>
-    <p class="text-lg md:text-xl mb-2 text-[var(--accent)] font-mono">Go · Python · C/C++ · Embedded Linux</p>
-    <p class="text-lg mb-6 opacity-70">AI in production: speech-to-text, OCR, self-hosted LLMs, vector search</p>
-    <div class="flex gap-4">
-      <a href="#portfolio"
-        class="bg-[var(--accent)] hover:bg-[var(--accent-alt)] text-[var(--bg-dark)] font-semibold py-2 px-4 rounded-full transition">See
-        My Work</a>
-      <a href="posts/"
-        class="border border-[var(--accent)] text-[var(--accent)] hover:bg-[var(--accent)] hover:text-[var(--bg-dark)] font-semibold py-2 px-4 rounded-full transition">Read
-        the Blog</a>
-      <a href="#contact"
-        class="border border-[var(--accent)] text-[var(--accent)] hover:bg-[var(--accent)] hover:text-[var(--bg-dark)] font-semibold py-2 px-4 rounded-full transition">Let's
-        connect</a>
+  <section class="wrap hero">
+    <div>
+      <h1 class="dec" data-decode data-hover data-delay="500" data-step="85">Benoît Hervier</h1>
+      <p class="dec tag" data-cycle='["Forge. Code. Innovate.","Go · Python · C/C++","AI in production","Embedded Linux","End-to-end encrypted"]' data-delay="1700">Forge. Code. Innovate.</p>
+      <p class="role">Lead Developer &amp; Software Architect</p>
+      <p class="lead">Go, Python and C/C++ on Linux. From CE-certified medical device firmware to 24/7 media
+        capture platforms, with AI running in production: speech-to-text, OCR, self-hosted LLMs, vector search.</p>
+    </div>
+    {{template "stone" "en"}}
+  </section>
+
+  <section class="band alt" aria-labelledby="about">
+    <div class="wrap about">
+      <div>
+        <h2 class="sec-h" id="about"><i class="rune" aria-hidden="true">ᚨ</i>About Me</h2>
+        <ul class="facts">
+          <li><b>Go · Python · C/C++</b> on Linux</li>
+          <li>CE Class IIa medical devices</li>
+          <li>AI pipelines running 24/7</li>
+          <li>Part-time freelance, France</li>
+        </ul>
+      </div>
+      <div>
+        <p>I'm a lead developer and software architect specializing in Go (Golang), Python and C/C++ on Linux.
+          I design and build reliable systems across a wide spectrum: embedded firmware and CE-certified medical
+          devices, real-time media capture platforms, AI-powered analytics and scalable web services.</p>
+        <p>On the AI side, I build pipelines that run 24/7 in production, not demos: Whisper transcription on live
+          TV and radio streams, fine-tuned OCR, self-hosted LLM enrichment, vector search with pgvector. I also
+          build software with coding agents: I own the architecture and the tests, the agent writes the code
+          (<a href="posts/six-months-without-writing-a-line-of-code-EN">six months without writing a line of
+          code</a>), and I help teams set up the same workflow.</p>
+        <p>Available part-time for freelance missions in France: see <a href="services" hreflang="fr">my services
+          and rates</a> (in French).</p>
+      </div>
     </div>
   </section>
 
-  <!-- About Section -->
-  <section class="bg-[var(--bg-light)] py-16 px-6">
-    <div class="max-w-4xl mx-auto text-center">
-      <h2 class="text-3xl font-bold mb-6">About Me</h2>
-      <p class="text-lg">I'm a lead developer and software architect specializing in Go (Golang), Python and C/C++ on
-        Linux.<br>I design and build reliable systems across a wide spectrum: embedded firmware and CE-certified
-        medical devices, real-time media capture platforms, AI-powered analytics and scalable web services.</p>
-      <p class="text-lg mt-4">On the AI side, I build pipelines that run 24/7 in production, not demos: Whisper
-        transcription on live TV and radio streams, fine-tuned OCR, self-hosted LLM enrichment, vector search with
-        pgvector. I also build software with coding agents: I own the architecture and the tests, the agent writes the
-        code (<a href="posts/six-months-without-writing-a-line-of-code-EN" class="text-[var(--accent)] hover:underline">six
-        months without writing a line of code</a>), and I help teams set up the same workflow.</p>
-      <p class="text-lg mt-4">Available part-time for freelance missions in France: see <a href="services"
-          hreflang="fr" class="text-[var(--accent)] hover:underline">my services and rates</a> (in French).</p>
-    </div>
-  </section>
-
-  <!-- Portfolio Section -->
-  <section id="portfolio" class="py-16 px-6">
-    <div class="max-w-6xl mx-auto">
-      <h2 class="text-3xl font-bold text-center mb-12">Portfolio</h2>
-
-      {{range .Sections}}<h3 class="text-2xl font-semibold mb-6{{if .ExtraHeadingClass}} {{.ExtraHeadingClass}}{{end}}">{{.Title}}</h3>
-      <div class="grid md:grid-cols-2 gap-10{{if .ExtraGridClass}} {{.ExtraGridClass}}{{end}}">
+  <section id="portfolio" class="band" aria-labelledby="portfolio-h">
+    <div class="wrap">
+      <h2 class="sec-h" id="portfolio-h"><i class="rune" aria-hidden="true">ᛈ</i>Portfolio</h2>
+{{range .Sections}}
+      <div class="pf-sec"><h3>{{.Title}}</h3><span>{{len .Projects}} projects</span></div>
+      <div class="cards">
         {{- range .Projects}}
-        <div class="bg-[var(--bg-light)] p-6 rounded-lg shadow-lg">
-          <div
-            class="w-full h-48 mb-4 rounded-lg overflow-hidden bg-white/70 border border-[var(--bg-light)] flex items-center justify-center p-2">
-            <img src="{{.Image}}" alt="{{.Alt}}" loading="lazy" decoding="async" class="w-full h-full object-contain">
-          </div>
-          <h4 class="text-2xl font-semibold mb-2">{{.Title}}</h4>
+        <article class="card">
+          <div class="plate"><img src="{{.Image}}" alt="{{.Alt}}" loading="lazy" decoding="async"></div>
+          <h4>{{.Title}}</h4>
           {{.Body}}
           {{- if .Stack}}
-          <div class="text-sm text-[var(--accent)] font-mono">Stack: {{.Stack}}</div>
+          <div class="stack">Stack: {{.Stack}}</div>
           {{- end}}
           {{- if and .Link .LinkText}}
-          <a href="{{.Link}}" class="text-[var(--accent)] hover:underline">{{.LinkText}}</a>
+          <a class="link" href="{{.Link}}">{{.LinkText}}</a>
           {{- else if .LinkText}}
-          <span class="opacity-70">{{.LinkText}}</span>
+          <span class="off">{{.LinkText}}</span>
           {{- end}}
-        </div>
+        </article>
         {{- end}}
       </div>
-
-      {{end}}    </div>
-  </section>
-
-  <!-- Contact Section -->
-  <section id="contact" class="bg-[var(--bg-light)] py-16 px-6">
-    <div class="max-w-4xl mx-auto text-center">
-      <h2 class="text-3xl font-bold mb-6">Let's Connect</h2>
-      <p class="text-lg mb-6">Have a project in mind? I'd love to hear from you!</p>
-      <a href="mailto:b@rvier.fr"
-        class="bg-[var(--accent)] hover:bg-[var(--accent-alt)] text-[var(--bg-dark)] font-semibold py-2 px-4 rounded-full transition">Email
-        Me</a>
-      <div class="mt-6 space-x-6">
-        <a href="https://github.com/brvier" rel="me" class="text-[var(--accent)] hover:underline">GitHub</a>
-        <a href="https://www.malt.fr/profile/benoithervier" rel="me" class="text-[var(--accent)] hover:underline">Malt</a>
-        <a href="https://www.linkedin.com/in/benoithervier/" rel="me"
-          class="text-[var(--accent)] hover:underline">LinkedIn</a>
-      </div>
+{{end}}
     </div>
   </section>
 
   </main>
 
-  <footer class="text-center py-6 text-sm">
-    &copy; 2026 Benoît HERVIER - Siret : 520 039 132 00037
-  </footer>
-
-  <script>
-    // Toggle between logo and photo on click
-    const profileImg = document.getElementById('profile-img');
-    const img1 = './images/NewLogo.svg';
-    const img2 = './images/me.png';
-    profileImg.addEventListener('click', () => {
-      profileImg.src = profileImg.src.endsWith('NewLogo.svg') ? img2 : img1;
-    });
-  </script>
-
+{{template "connect"}}
+{{template "footer"}}
 </body>
 
 </html>

@@ -1,5 +1,6 @@
 ---
 title: 'Whisper 24 h/24 : transcrire la télé et la radio françaises sur une flotte de GPU'
+seoTitle: 'Whisper 24 h/24 : transcrire télé et radio sur une flotte de GPU'
 date: '2026-07-24'
 lang: fr
 translation: running-whisper-24-7-on-broadcast-streams-EN

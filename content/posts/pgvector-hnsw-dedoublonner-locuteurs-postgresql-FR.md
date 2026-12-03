@@ -1,5 +1,6 @@
 ---
 title: 'Recherche vectorielle dans PostgreSQL : dédoublonner des milliers de locuteurs avec pgvector et HNSW'
+seoTitle: 'Dédoublonner des locuteurs avec pgvector et HNSW (PostgreSQL)'
 date: '2026-07-10'
 lang: fr
 translation: deduplicating-speakers-with-pgvector-and-hnsw-EN

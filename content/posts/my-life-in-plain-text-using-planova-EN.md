@@ -1,5 +1,6 @@
 ---
 title: 'My life in plain text, revisited: Planova and one Markdown file per day'
+seoTitle: 'My life in plain text: Planova, one Markdown file per day'
 date: '2026-07-12'
 lang: en
 translation: ma-vie-en-texte-brut-avec-planova-FR

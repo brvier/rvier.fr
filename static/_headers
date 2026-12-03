@@ -1,10 +1,14 @@
 # Cloudflare Pages response headers.
 
-# The pages link the stylesheets with ?v=<content hash> (see the asset
+# The pages link the stylesheet and script with ?v=<content hash> (see the asset
 # template function), so a new version always gets a new URL.
-/tailwind.css
+/site.css
   Cache-Control: public, max-age=31536000, immutable
-/blog.css
+/site.js
+  Cache-Control: public, max-age=31536000, immutable
+
+# Fonts never change in place: a new version gets a new file name.
+/fonts/*
   Cache-Control: public, max-age=31536000, immutable
 
 # Image names are not versioned: give a new name to an image whose content
