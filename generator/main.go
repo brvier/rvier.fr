@@ -8,6 +8,7 @@
 //	posts                 -> public/_redirects (templates/_redirects)
 //	templates/404.html    -> public/404.html
 //	templates/services.html -> public/services.html
+//	templates/local.html  -> public/creation-site-internet-crepy-en-valois.html
 //
 // The site is served by Cloudflare Pages, which answers /posts/<slug>.html
 // with a 308 to /posts/<slug>: every public URL is written in that final,
@@ -41,6 +42,8 @@ import (
 const (
 	staticDir = "static"
 	outDir    = "public"
+	// localSlug is the URL of the French page for local clients (templates/local.html).
+	localSlug = "creation-site-internet-crepy-en-valois"
 )
 
 var markdown = goldmark.New(
@@ -315,6 +318,7 @@ func writeSitemap(posts []Post) error {
 	}
 	entry("https://rvier.fr/", latest)
 	entry("https://rvier.fr/services", "")
+	entry("https://rvier.fr/"+localSlug, "")
 	entry("https://rvier.fr/posts/", latest)
 	for _, p := range posts {
 		entry(p.URL(), p.LastMod())
@@ -448,6 +452,7 @@ func main() {
 	homeTpl := parseHTML("templates/home.html", "templates/partials.html")
 	notFoundTpl := parseHTML("templates/404.html", "templates/partials.html")
 	servicesTpl := parseHTML("templates/services.html", "templates/partials.html")
+	localTpl := parseHTML("templates/local.html", "templates/partials.html")
 	postMDTpl := texttemplate.Must(texttemplate.New("post.md").Funcs(textFuncs).ParseFiles("templates/post.md"))
 	llmsTpl := texttemplate.Must(texttemplate.New("llms.txt").Funcs(textFuncs).ParseFiles("templates/llms.txt"))
 	redirectsTpl := texttemplate.Must(texttemplate.New("_redirects").Funcs(textFuncs).ParseFiles("templates/_redirects"))
@@ -494,6 +499,9 @@ func main() {
 	if err := renderToFile(servicesTpl, filepath.Join(outDir, "services.html"), nil); err != nil {
 		log.Fatal(err)
 	}
+	if err := renderToFile(localTpl, filepath.Join(outDir, localSlug+".html"), nil); err != nil {
+		log.Fatal(err)
+	}
 	if err := renderToFile(redirectsTpl, filepath.Join(outDir, "_redirects"), map[string]any{"Posts": posts}); err != nil {
 		log.Fatal(err)
 	}
@@ -521,7 +529,7 @@ func main() {
 		map[string]any{"Featured": featured, "Other": other, "Projects": projects}); err != nil {
 		log.Fatal(err)
 	}
-	log.Printf("generated %d posts, blog index, homepage (%d projects), services, 404, sitemap, feed, llms.txt, _redirects",
+	log.Printf("generated %d posts, blog index, homepage (%d projects), services, local page, 404, sitemap, feed, llms.txt, _redirects",
 		len(posts), func() (n int) {
 			for _, s := range secs {
 				n += len(s.Projects)
